@@ -1,0 +1,490 @@
+/* --- 1. Global Reset & Base Styles --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --primary-color: #004c3f; /* Shopify Green */
+    --secondary-color: #f7a435; /* Accent Orange */
+    --text-color: #333;
+    --light-bg: #f9f9f9;
+    --white: #ffffff;
+    --font-family: 'Arial', sans-serif;
+}
+
+body {
+    font-family: var(--font-family);
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--secondary-color);
+    /* background-color: var(--white); */
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+h1, h2, h3 {
+    margin-bottom: 0.5em;
+    font-weight: 700;
+}
+
+h2 {
+    font-size: 2.5em;
+    text-align: center;
+    margin-bottom: 1.5em;
+    color: var(--primary-color);
+}
+
+h2 strong {
+    color: var(--secondary-color);
+}
+
+/* General Buttons */
+.btn {
+    display: inline-block;
+    padding: 10px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background-color 0.3s, color 0.3s;
+    font-weight: bold;
+    text-align: center;
+}
+
+.btn.primary {
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+
+.btn.primary:hover {
+    background-color: #00705a; /* Darker green */
+}
+
+.btn.secondary {
+    background-color: var(--secondary-color);
+    color: var(--white);
+    border: 2px solid var(--secondary-color);
+}
+
+.btn.secondary:hover {
+    background-color: transparent;
+    color: var(--secondary-color);
+}
+
+/* --- 2. Header & Nav --- */
+header {
+    background: var(--white);
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: var(--primary-color);
+    font-size: 1.8em;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: var(--text-color);
+    padding: 10px 15px;
+    display: block;
+}
+
+/* Hide the large button in the nav on desktop */
+nav ul li .btn.primary {
+    display: none; 
+}
+
+
+/* --- 3. Hero Section --- */
+.hero {
+    background: var(--light-bg);
+    padding: 60px 0;
+    text-align: center;
+}
+
+.hero .container {
+    display: flex;
+    flex-wrap: wrap; /* Allows wrapping on smaller screens */
+    align-items: center;
+    justify-content: space-between;
+}
+
+.hero-content {
+    flex: 1;
+    min-width: 300px; /* Ensures it doesn't get too small */
+    text-align: left;
+}
+
+.hero-content h2 {
+    font-size: 3em;
+    line-height: 1.1;
+    margin-bottom: 0.5em;
+    text-align: left;
+    color: var(--text-color); /* Override center alignment from h2 general style */
+}
+
+.hero-content p {
+    font-size: 1.25em;
+    margin-bottom: 25px;
+}
+
+.hero-image {
+    flex: 1;
+    min-width: 250px;
+    text-align: right;
+}
+
+.hero-image img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.btn.large {
+    padding: 15px 35px;
+    font-size: 1.1em;
+}
+
+/* --- 4. Services Section --- */
+.services {
+    padding: 80px 0;
+    text-align: center;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.service-item {
+    padding: 30px;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.service-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+}
+
+.service-item i {
+    font-size: 3em;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+.service-item h3 {
+    color: var(--primary-color);
+    font-size: 1.5em;
+}
+
+
+/* --- 5. Portfolio Section --- */
+.portfolio {
+    background: var(--light-bg);
+    padding: 80px 0;
+    text-align: center;
+}
+
+.portfolio .subtitle {
+    font-size: 1.2em;
+    margin-top: -1em;
+    margin-bottom: 3em;
+    color: #666;
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.portfolio-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.portfolio-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.5s;
+}
+
+.portfolio-item:hover img {
+    transform: scale(1.05);
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    color: var(--white);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.5s;
+}
+
+.portfolio-item:hover .overlay {
+    opacity: 1;
+}
+
+.overlay h3 {
+    margin-bottom: 15px;
+    font-size: 1.5em;
+}
+
+/* --- 6. Proposal Section --- */
+.proposal {
+    padding: 80px 0;
+}
+
+.proposal h2 {
+    color: var(--text-color);
+}
+
+.proposal-details {
+    display: flex;
+    justify-content: space-around;
+    gap: 30px;
+    margin: 40px 0;
+    text-align: center;
+}
+
+.detail-card {
+    flex: 1;
+    padding: 30px;
+    border-radius: 8px;
+    border: 2px solid var(--primary-color);
+    min-width: 250px;
+}
+
+.detail-card h3 {
+    color: var(--secondary-color);
+    margin-bottom: 10px;
+    font-size: 1.8em;
+}
+
+.big-text {
+    font-size: 3em;
+    font-weight: bold;
+    color: var(--primary-color);
+    margin: 0.2em 0;
+}
+
+.detail-card small {
+    display: block;
+    color: #777;
+    margin-top: 10px;
+}
+
+.proposal ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+    text-align: left;
+}
+
+.proposal ul li {
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="%23004c3f" d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg>') no-repeat left center;
+    background-size: 18px 18px;
+    padding-left: 30px;
+    margin-bottom: 15px;
+    font-size: 1.1em;
+}
+
+/* --- 7. Footer --- */
+footer {
+    background: #222;
+    color: var(--white);
+    padding: 40px 0 20px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #444;
+}
+
+.footer-about, .footer-links, .footer-social {
+    min-width: 200px;
+    margin-bottom: 20px;
+}
+
+.footer-about h3, .footer-links h3, .footer-social h3 {
+    color: var(--secondary-color);
+    margin-bottom: 15px;
+}
+
+.footer-links ul {
+    list-style: none;
+}
+
+.footer-links ul li a {
+    color: #ccc;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.footer-links ul li a:hover {
+    color: var(--primary-color);
+}
+
+.social-icons a {
+    color: var(--white);
+    font-size: 1.5em;
+    margin-right: 15px;
+    transition: color 0.3s;
+}
+
+.social-icons a:hover {
+    color: var(--primary-color);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    font-size: 0.9em;
+    color: #aaa;
+}
+
+
+/* --- 8. Media Queries (Responsiveness) --- */
+
+/* Tablet and Smaller Screens (Max 768px) */
+@media (max-width: 768px) {
+    
+    /* Header/Nav */
+    header .container {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    nav ul {
+        justify-content: center;
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    nav ul li a {
+        padding: 5px 10px;
+    }
+
+    /* Show the primary button in the nav now, as space is tighter */
+    nav ul li .btn.primary {
+        display: block; 
+    }
+
+    /* Hero */
+    .hero .container {
+        flex-direction: column-reverse; /* Puts image above content on mobile */
+    }
+
+    .hero-content, .hero-image {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .hero-content h2 {
+        font-size: 2.2em;
+        text-align: center;
+    }
+
+    .hero-image img {
+        max-width: 80%;
+    }
+
+    /* Services & Portfolio */
+    h2 {
+        font-size: 2em;
+    }
+
+    /* Proposal */
+    .proposal-details {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .detail-card {
+        width: 100%;
+    }
+    
+    .big-text {
+        font-size: 2.5em;
+    }
+
+    /* Footer */
+    .footer-content {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .footer-about, .footer-links, .footer-social {
+        min-width: 100%;
+        margin-bottom: 25px;
+    }
+
+    .footer-links ul {
+        padding-left: 0;
+    }
+
+    .footer-social .social-icons {
+        text-align: center;
+    }
+}
+
+/* Small Mobile Screens (Max 480px) */
+@media (max-width: 480px) {
+    
+    .btn {
+        padding: 8px 15px;
+        font-size: 0.9em;
+    }
+
+    .hero-content h2 {
+        font-size: 1.8em;
+    }
+    
+    .hero-content p {
+        font-size: 1em;
+    }
+
+    .btn.large {
+        padding: 12px 25px;
+    }
+}
